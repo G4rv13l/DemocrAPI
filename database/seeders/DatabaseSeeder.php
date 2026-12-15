@@ -21,5 +21,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Ennemis de départ du bestiaire
+        $this->call(EnemySeeder::class);
     }
 }
