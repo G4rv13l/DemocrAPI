@@ -27,4 +27,19 @@ class FactionTest extends TestCase
         $this->assertNull((new Planet(['owner' => 9]))->faction());
         $this->assertNull((new Planet())->faction());
     }
+
+    // L'identifiant de l'API permet de retrouver la faction (utilisé par le formulaire)
+    public function test_faction_can_be_found_from_its_slug(): void
+    {
+        $this->assertSame(Faction::Illuminate, Faction::fromSlug('illuminate'));
+        $this->assertSame(Faction::Illuminate, Faction::fromSlug('Illuminate'));
+        $this->assertNull(Faction::fromSlug('cyborgs'));
+    }
+
+    // Les Humains ne font pas partie des factions ennemies
+    public function test_enemy_factions_exclude_humans(): void
+    {
+        $this->assertNotContains(Faction::Humans, Faction::enemies());
+        $this->assertCount(3, Faction::enemies());
+    }
 }
