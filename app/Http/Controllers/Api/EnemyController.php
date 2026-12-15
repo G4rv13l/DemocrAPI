@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\Faction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EnemyRequest;
 use App\Http\Resources\EnemyResource;
 use App\Models\Enemy;
-use Illuminate\Http\Request;
 
 /**
  * Routes de l'API pour le bestiaire.
@@ -18,24 +16,15 @@ use Illuminate\Http\Request;
 class EnemyController extends Controller
 {
     /**
-     * GET /api/enemies (filtre facultatif : ?faction=terminids)
+     * GET /api/enemies
+     *
+     * Renvoie tous les ennemis, triés par faction puis par nom.
      */
-    public function index(Request $request)
+    public function index()
     {
-        $query = Enemy::orderBy('faction')->orderBy('name');
+        $enemies = Enemy::orderBy('faction')->orderBy('name')->get();
 
-        if ($request->filled('faction')) {
-            $faction = Faction::fromSlug($request->query('faction'));
-
-            // Faction inconnue : on renvoie une erreur claire plutôt qu'une liste vide
-            if ($faction === null) {
-                return response()->json(['message' => 'Unknown faction.'], 422);
-            }
-
-            $query->where('faction', $faction);
-        }
-
-        return EnemyResource::collection($query->get());
+        return EnemyResource::collection($enemies);
     }
 
     /**

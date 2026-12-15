@@ -41,22 +41,6 @@ class EnemyApiTest extends TestCase
             ->assertJsonStructure(['data' => [['id', 'name', 'faction', 'description', 'health']]]);
     }
 
-    public function test_it_filters_enemies_by_faction(): void
-    {
-        Enemy::factory()->create(['faction' => Faction::Terminids]);
-        Enemy::factory()->create(['faction' => Faction::Automatons]);
-
-        $this->getJson('/api/enemies?faction=automatons')
-            ->assertOk()
-            ->assertJsonCount(1, 'data')
-            ->assertJsonPath('data.0.faction', 'automatons');
-    }
-
-    public function test_an_unknown_faction_filter_returns_422(): void
-    {
-        $this->getJson('/api/enemies?faction=cyborgs')->assertStatus(422);
-    }
-
     public function test_it_shows_one_enemy(): void
     {
         $enemy = Enemy::factory()->create(['name' => 'Hulk', 'faction' => Faction::Automatons]);
