@@ -39,4 +39,21 @@ class Planet extends Model
     {
         return $this->owner === null ? null : Faction::tryFrom($this->owner);
     }
+
+    // Avancement de la libération en % (0 à 100), ou null si on ne peut pas le calculer.
+    // La "santé" d'une planète, c'est l'emprise de la faction qui la contrôle :
+    // libération = 100 - santé en %.
+    // Une planète contrôlée par les Humains est déjà libérée : 100 %.
+    public function liberation(): ?int
+    {
+        if ($this->faction() === Faction::Humans) {
+            return 100;
+        }
+
+        if (! $this->max_health || $this->health === null) {
+            return null;
+        }
+
+        return (int) round(100 - $this->health / $this->max_health * 100);
+    }
 }

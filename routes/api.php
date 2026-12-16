@@ -2,15 +2,10 @@
 
 use App\Http\Controllers\Api\EnemyController;
 use App\Http\Controllers\Api\PlanetController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Toutes les routes de ce fichier sont automatiquement préfixées par /api
 // (configuré dans bootstrap/app.php)
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 Route::get('/ping', function () {
     return response()->json(['status' => 'ok']);
