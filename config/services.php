@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    // Clé d'API de DemocrAPI : nécessaire pour ajouter, modifier ou supprimer des ennemis
+    'democrapi' => [
+        'api_key' => env('DEMOCRAPI_API_KEY'),
+    ],
+
 ];

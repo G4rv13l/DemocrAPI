@@ -14,6 +14,7 @@
         <span class="logo">DEMOCRAPI</span>
         <nav>
             <a href="{{ route('planets.index') }}">Planets</a>
+            <a href="{{ route('enemies.index') }}">Bestiary</a>
         </nav>
     </header>
 

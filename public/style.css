@@ -158,3 +158,66 @@ tbody tr:hover {
         margin-top: 0;
     }
 }
+
+/* Espace entre les liens du menu */
+.menu nav a + a {
+    margin-left: 16px;
+}
+
+/* Bouton jaune (liens « Add », « Edit ») */
+.button,
+.enemy-form button {
+    display: inline-block;
+    background: var(--jaune);
+    color: var(--fond);
+    border: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.enemy-form button.danger {
+    background: #c0392b;
+    color: var(--texte);
+}
+
+/* Formulaire d'ajout et de modification d'un ennemi */
+.enemy-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 480px;
+}
+
+.enemy-form label {
+    margin-top: 8px;
+    color: var(--texte-doux);
+}
+
+.enemy-form input,
+.enemy-form select,
+.enemy-form textarea {
+    background: var(--fond-clair);
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+    padding: 8px;
+    font: inherit;
+}
+
+.enemy-form button {
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+/* Messages de confirmation (vert) et d'erreur (rouge) */
+.message.success {
+    border-left: 4px solid #2ecc71;
+    padding-left: 8px;
+}
+
+.message.error {
+    border-left: 4px solid #e74c3c;
+    padding-left: 24px;
+}

@@ -26,7 +26,7 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // Accélère le filtre par faction (/api/enemies?faction=terminids)
+            // Accélère le tri et le regroupement des ennemis par faction
             $table->index('faction');
         });
     }

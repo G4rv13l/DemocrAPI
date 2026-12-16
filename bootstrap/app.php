@@ -14,7 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Alias "api.key" : protège les routes qui modifient la base
+        $middleware->alias([
+            'api.key' => \App\Http\Middleware\CheckApiKey::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Les erreurs des routes /api/* sont renvoyées en JSON plutôt qu'en page HTML

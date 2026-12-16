@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\EnemyController;
 use App\Http\Controllers\Api\PlanetController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -25,3 +26,16 @@ Route::get('/planets', [PlanetController::class, 'index']);
 // plutôt que dans l'id, puis de passer la planète trouvée au contrôleur.
 // Si aucune planète ne correspond, Laravel renvoie une 404.
 Route::get('/planets/{planet:game_index}', [PlanetController::class, 'show']);
+
+// --- Ennemis (bestiaire) ---
+
+// Lecture publique
+Route::get('/enemies', [EnemyController::class, 'index']);
+Route::get('/enemies/{enemy}', [EnemyController::class, 'show']);
+
+// Écriture : clé d'API obligatoire (en-tête X-API-Key)
+Route::middleware('api.key')->group(function () {
+    Route::post('/enemies', [EnemyController::class, 'store']);
+    Route::put('/enemies/{enemy}', [EnemyController::class, 'update']);
+    Route::delete('/enemies/{enemy}', [EnemyController::class, 'destroy']);
+});
