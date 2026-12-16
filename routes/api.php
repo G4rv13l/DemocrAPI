@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\EnemyController;
+use App\Http\Controllers\Api\FactionController;
 use App\Http\Controllers\Api\PlanetController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,14 @@ Route::get('/planets', [PlanetController::class, 'index']);
 // plutôt que dans l'id, puis de passer la planète trouvée au contrôleur.
 // Si aucune planète ne correspond, Laravel renvoie une 404.
 Route::get('/planets/{planet:game_index}', [PlanetController::class, 'show']);
+
+// --- Factions ---
+
+// Liste des factions ennemies
+Route::get('/factions', [FactionController::class, 'index']);
+
+// Ennemis d'une faction (ex. /api/factions/terminids/enemies)
+Route::get('/factions/{faction}/enemies', [FactionController::class, 'enemies']);
 
 // --- Ennemis (bestiaire) ---
 

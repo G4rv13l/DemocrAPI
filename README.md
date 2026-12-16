@@ -84,6 +84,8 @@ Le site est alors disponible sur http://localhost:8000.
 | GET | `/api/ping` | Vérifier que l'API répond | non |
 | GET | `/api/planets` | Liste des planètes | non |
 | GET | `/api/planets/{index}` | Une planète | non |
+| GET | `/api/factions` | Liste des factions ennemies | non |
+| GET | `/api/factions/{faction}/enemies` | Ennemis d'une faction (`terminids`, `automatons` ou `illuminate`) | non |
 | GET | `/api/enemies` | Liste des ennemis | non |
 | GET | `/api/enemies/{id}` | Un ennemi | non |
 | POST | `/api/enemies` | Ajouter un ennemi | **oui** |

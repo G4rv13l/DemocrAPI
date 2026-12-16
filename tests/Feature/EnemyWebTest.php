@@ -27,6 +27,7 @@ class EnemyWebTest extends TestCase
         $this->get('/enemies')
             ->assertOk()
             ->assertSee('Terminids')
+            ->assertSee(Faction::Terminids->description())
             ->assertSee('Charger')
             ->assertSee('No Automatons in the bestiary yet.');
     }
