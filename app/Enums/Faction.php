@@ -24,6 +24,18 @@ enum Faction: int
         return $this->name;
     }
 
+    // Présentation courte de la faction (deux lignes), affichée en tête
+    // de chaque groupe du bestiaire et renvoyée par GET /api/factions
+    public function description(): string
+    {
+        return match ($this) {
+            self::Humans => 'The citizens of Super Earth, defended by the Helldivers.',
+            self::Terminids => 'Bug-like creatures that swarm in huge numbers and spread across planets. Weak alone, dangerous in packs: never let them call reinforcements.',
+            self::Automatons => 'Ruthless war machines, armed with rockets, lasers and heavy armour. They fight like an army: take cover and destroy their factories.',
+            self::Illuminate => 'An ancient alien civilization using advanced technology and mind control. Their shields and psychic powers make them unpredictable opponents.',
+        };
+    }
+
     // Retrouve une faction à partir de son identifiant (ex. "terminids").
     // Renvoie null si l'identifiant n'existe pas.
     public static function fromSlug(string $slug): ?self
