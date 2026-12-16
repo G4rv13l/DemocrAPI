@@ -45,14 +45,9 @@
             <dt>Faction</dt>
             <dd>{{ $planet->faction()?->label() ?? 'Unknown' }}</dd>
 
-            <dt>Health</dt>
-            <dd>
-                {{ $planet->health ?? '-' }} / {{ $planet->max_health ?? '-' }}
-                {{-- On évite une division par zéro --}}
-                @if ($planet->max_health)
-                    ({{ round($planet->health / $planet->max_health * 100) }} %)
-                @endif
-            </dd>
+            <dt>Liberation</dt>
+            {{-- liberation() renvoie null si la santé maximale est inconnue --}}
+            <dd>{{ $planet->liberation() !== null ? $planet->liberation().' %' : '-' }}</dd>
 
             <dt>Regeneration per second</dt>
             <dd>{{ $planet->regen_per_second ?? '-' }}</dd>
