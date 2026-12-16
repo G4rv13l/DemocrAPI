@@ -11,14 +11,15 @@
 </head>
 <body>
     <header class="menu">
-        <span class="logo">DEMOCRAPI</span>
+        {{-- Le logo ramène à la page d'accueil --}}
+        <a class="logo" href="{{ route('home') }}">DEMOCRAPI</a>
         <nav>
             <a href="{{ route('planets.index') }}">Planets</a>
             <a href="{{ route('enemies.index') }}">Bestiary</a>
         </nav>
     </header>
 
-    <main class="content">
+    <main class="content @yield('main-class')">
         {{-- Chaque page enfant insère son contenu ici --}}
         @yield('content')
     </main>
